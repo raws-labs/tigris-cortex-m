@@ -12,4 +12,5 @@ __pycache__/
 # Hide everything else starting with a dot, only whitelist intended ones
 .*
 !.gitignore
+!.gitattributes
 !.github/
