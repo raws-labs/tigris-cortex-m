@@ -34,6 +34,42 @@ cyclist          person     person  63%  right  (1726 ms)
 18 of 20 photos right
 ```
 
+## Run it without a board
+
+`qemu/` runs three versions of the model in QEMU, on a Cortex-M33 whose linker
+script (`mps2_an505.ld`) leaves the firmware 511 KB of RAM. It needs CMake,
+`arm-none-eabi-gcc`, `qemu-system-arm` and Python 3; the build fetches the rest.
+
+```bash
+cmake -S qemu -B build-qemu && cmake --build build-qemu -j4 --target run
+```
+
+```
+published
+Failed to resize buffer. Requested: 1215024, available 450296, missing: 764728
+AllocateTensors() failed
+
+no_padding
+Failed to resize buffer. Requested: 841632, available 450680, missing: 390952
+AllocateTensors() failed
+
+converted
+Tensor arena: 381108 of 503600 bytes used
+scaffold         no person  scores 203  53  wrong
+builder          person     scores   8 248  right
+...
+18 of 20 photos right
+```
+
+- `published` is the model as Wake Vision publishes it.
+- `no_padding` is that model without its four `PAD` layers. The convolution behind
+  each of them adds the zeros itself (`fold_padding.py`).
+- `converted` is `person_detect_224.tflite`, the output of `tigris export`, which
+  also computes the large layers in row bands.
+
+With `-DRAM_KB=2048` on the first command all three run and print the same scores.
+QEMU does not model the time a chip needs.
+
 ## Convert the model
 
 ```bash

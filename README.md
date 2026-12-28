@@ -41,7 +41,8 @@ The firmware runs one inference on a fixed input and prints the int8 output and
 cycle count over serial (STM32 ST-LINK VCP) or USB-CDC (RP2350).
 
 `examples/person_detection_224/` is a separate Pico 2 project: a person detector
-converted with `tigris export`, running on TensorFlow Lite Micro.
+converted with `tigris export`, running on TensorFlow Lite Micro. It also runs in QEMU,
+without a board.
 
 `examples/yolox_nano_256/` is another one: an object detector for the 80 COCO classes on the TiGrIS
 runtime.

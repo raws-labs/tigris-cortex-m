@@ -11,33 +11,10 @@ extern "C" const uint8_t g_model[];
 
 namespace {
 
-constexpr int kSize = 224;
 constexpr int kPersonIndex = 1;
 
 constexpr int kTensorArenaSize = 384 * 1024;
 alignas(16) uint8_t tensor_arena[kTensorArenaSize];
-
-uint8_t clamp(int value) {
-  return value < 0 ? 0 : value > 255 ? 255 : value;
-}
-
-// Photos are stored as YCbCr with half-resolution color to fit in flash.
-void WriteInput(const uint8_t* photo, uint8_t* rgb) {
-  const uint8_t* luma = photo;
-  const uint8_t* blue = luma + kSize * kSize;
-  const uint8_t* red = blue + kSize * kSize / 4;
-  for (int row = 0; row < kSize; ++row) {
-    for (int col = 0; col < kSize; ++col) {
-      const int color = row / 2 * (kSize / 2) + col / 2;
-      const int y = *luma++;
-      const int cb = blue[color] - 128;
-      const int cr = red[color] - 128;
-      *rgb++ = clamp(y + ((359 * cr) >> 8));
-      *rgb++ = clamp(y - ((88 * cb + 183 * cr) >> 8));
-      *rgb++ = clamp(y + ((454 * cb) >> 8));
-    }
-  }
-}
 
 }  // namespace
 
