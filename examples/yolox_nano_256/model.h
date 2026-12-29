@@ -19,13 +19,13 @@
 #if TIGRIS_TENSOR_ALIGN > TIGRIS_CODEGEN_PLAN_TENSOR_ALIGNMENT_BYTES
 #error "TIGRIS_TENSOR_ALIGN is above the 32-byte alignment the arena sizes in this header assume; build with -DTIGRIS_TENSOR_ALIGN=32 or lower"
 #endif
-#define TIGRIS_CODEGEN_PLAN_BUDGET_BYTES 49152u
+#define TIGRIS_CODEGEN_PLAN_BUDGET_BYTES 64768u
 #define TIGRIS_CODEGEN_WEIGHT_DECOMPRESSION_RESERVE_BYTES 0u
-#define TIGRIS_CODEGEN_CORE_FAST_ARENA_BYTES 49152u
+#define TIGRIS_CODEGEN_CORE_FAST_ARENA_BYTES 64640u
 /* Slow memory the plan needs; for 0 pass a NULL slow arena of size 0. */
 #define TIGRIS_CODEGEN_CORE_SLOW_ARENA_BYTES 286720u
 #define TIGRIS_CODEGEN_EXECUTOR_WORKSPACE_BYTES \
-    TIGRIS_EXECUTOR_WORKSPACE_BYTES_FOR_LIMITS(375u, 4u, 4u, 4u, 4u, 0u)
+    TIGRIS_EXECUTOR_WORKSPACE_BYTES_FOR_LIMITS(375u, 4u, 4u, 5u, 4u, 0u)
 /* Variables the model keeps across runs; 0 when it keeps none. A plan with
  * state runs through tigris_codegen_run_with_state on a buffer of this size,
  * prepared once with tigris_state_init(), which also resets it. */

@@ -1,7 +1,7 @@
 """Convert YOLOX-Nano for the Pico 2: python convert.py CALIBRATION_IMAGES
 
 Writes yolox_nano_256.tgrs, model.h, photos.rgb and data.h. CALIBRATION_IMAGES is a directory of
-JPEGs like those the model will see; needs tigris-ml==0.16.2, onnx, onnxruntime and pillow.
+JPEGs like those the model will see; needs tigris-ml==0.17.0, onnx, onnxruntime and pillow.
 """
 
 import subprocess
@@ -133,7 +133,7 @@ def main():
                         extra_options={"TensorQuantOverrides": {name: [{
                             "quant_type": QuantType.QInt8, "rmin": np.float32(low), "rmax": np.float32(high)}]
                             for name, (low, high) in ranges.items()}})
-        subprocess.run(["tigris", "compile", f"{tmp}/int8.onnx", "-m", "48K+300K", "--int8-io",
+        subprocess.run(["tigris", "compile", f"{tmp}/int8.onnx", "-m", "348K", "--int8-io",
                         "-f", "4M", "-o", plan], check=True)
         subprocess.run(["tigris", "codegen", plan, "--backend", "cmsis-nn", "--format", "core",
                         "-o", f"{tmp}/model.c", "--header", HERE / "model.h"], check=True)
