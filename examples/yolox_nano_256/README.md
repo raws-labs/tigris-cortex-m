@@ -5,8 +5,8 @@ boxes over USB. No camera is needed. Measured on a Pico 2 W at 150 MHz, on one C
 
 | | |
 |---|---|
-| Time per photo | 5.62 s |
-| RAM for the model | 328 KiB of arenas and 6.4 KiB of bookkeeping, of 520 KiB |
+| Time per photo | 5.59 s |
+| RAM for the model | 343 KiB of arenas and 6.5 KiB of bookkeeping, of 520 KiB |
 | Model in flash | 1018 KiB |
 | COCO val2017 mAP50-95 | 16.9 as int8 with TiGrIS, 17.1 with ONNX Runtime, 19.5 as float; computed on a PC |
 
@@ -25,9 +25,9 @@ cmake --build build
 Copy the `.uf2` file to the board and open its USB serial port:
 
 ```
-bicycle: 5.62 s, same bytes as tigris run on a PC
+bicycle: 5.59 s, same bytes as tigris run on a PC
   bicycle    0.90  box 0 4 256 234
-boat: 5.62 s, same bytes as tigris run on a PC
+boat: 5.59 s, same bytes as tigris run on a PC
   boat       0.58  box 69 52 182 230
   person     0.55  box 92 47 117 88
 ```
@@ -42,7 +42,7 @@ trained on COCO. `convert.py` sets its input to 256x256, merges the slices at it
 convolution, rescales channels of very different size so that int8 can hold them, and quantizes it:
 
 ```bash
-pip install tigris-ml==0.16.2 onnx==1.24.0 onnxruntime==1.32.0 pillow
+pip install tigris-ml==0.17.0 onnx==1.24.0 onnxruntime==1.32.0 pillow
 python convert.py /path/to/calibration/images
 ```
 

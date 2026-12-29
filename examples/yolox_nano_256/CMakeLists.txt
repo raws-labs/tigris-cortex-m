@@ -8,7 +8,7 @@ include($ENV{PICO_SDK_PATH}/pico_sdk_init.cmake)
 project(yolox_nano_256 C CXX ASM)
 pico_sdk_init()
 
-set(TIGRIS_RELEASE 0.16.2)
+set(TIGRIS_RELEASE 0.17.0)
 set(CMSIS_PATH ${PICO_SDK_PATH}/src/rp2_common/cmsis/stub)
 set(CMSIS_OPTIMIZATION_LEVEL "-O2")
 include(FetchContent)
