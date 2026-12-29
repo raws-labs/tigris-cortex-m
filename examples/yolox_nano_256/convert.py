@@ -133,7 +133,7 @@ def main():
                         extra_options={"TensorQuantOverrides": {name: [{
                             "quant_type": QuantType.QInt8, "rmin": np.float32(low), "rmax": np.float32(high)}]
                             for name, (low, high) in ranges.items()}})
-        subprocess.run(["tigris", "compile", f"{tmp}/int8.onnx", "-m", "48K+300K", "--xip", "--int8-io",
+        subprocess.run(["tigris", "compile", f"{tmp}/int8.onnx", "-m", "48K+300K", "--int8-io",
                         "-f", "4M", "-o", plan], check=True)
         subprocess.run(["tigris", "codegen", plan, "--backend", "cmsis-nn", "--format", "core",
                         "-o", f"{tmp}/model.c", "--header", HERE / "model.h"], check=True)
