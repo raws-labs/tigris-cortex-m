@@ -49,6 +49,11 @@ endif()
 include(cmake/deps.cmake)
 include(cmake/cmsis_nn.cmake)
 set(TIGRIS_HAS_CMSIS_NN ON CACHE BOOL "" FORCE)
+# A firmware links only the kernels its model uses; the spine build links every one.
+if(TIGRIS_BOARD)
+    set(TIGRIS_OP_CONFIG ${TIGRIS_CM_ROOT}/examples/ds_cnn/tigris_codegen_core_kernels.h
+        CACHE FILEPATH "Header selecting the operator kernels to link, empty for all")
+endif()
 FetchContent_MakeAvailable(tigris_runtime)
 
 # Board bring-up + minimal firmware. The STM32 boards share one firmware-target
