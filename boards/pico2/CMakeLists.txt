@@ -68,6 +68,7 @@ set(TIGRIS_APP_FAST_ARENA_BYTES 73728 CACHE STRING "Fast arena the firmware rese
 set(TIGRIS_APP_SLOW_ARENA_BYTES 16384 CACHE STRING "Slow arena the firmware reserves, in bytes")
 target_compile_definitions(tigris_firmware PRIVATE
     TIGRIS_HAS_CMSIS_NN
+    TIGRIS_OP_CONFIG="${_root}/examples/ds_cnn/tigris_codegen_core_kernels.h"
     TIGRIS_APP_FAST_ARENA_BYTES=${TIGRIS_APP_FAST_ARENA_BYTES}
     TIGRIS_APP_SLOW_ARENA_BYTES=${TIGRIS_APP_SLOW_ARENA_BYTES})
 

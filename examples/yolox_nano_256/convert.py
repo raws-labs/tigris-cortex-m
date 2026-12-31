@@ -1,9 +1,10 @@
 """Convert YOLOX-Nano for the Pico 2: python convert.py CALIBRATION_IMAGES
 
-Writes yolox_nano_256.tgrs, model.h, photos.rgb and data.h. CALIBRATION_IMAGES is a directory of
-JPEGs like those the model will see; needs tigris-ml==0.17.0, onnx, onnxruntime and pillow.
+Writes yolox_nano_256.tgrs, model.h, model_kernels.h, photos.rgb and data.h. CALIBRATION_IMAGES is a
+directory of JPEGs like those the model will see; needs tigris-ml==0.17.0, onnx, onnxruntime and pillow.
 """
 
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -137,6 +138,7 @@ def main():
                         "-f", "4M", "-o", plan], check=True)
         subprocess.run(["tigris", "codegen", plan, "--backend", "cmsis-nn", "--format", "core",
                         "-o", f"{tmp}/model.c", "--header", HERE / "model.h"], check=True)
+        shutil.copy(f"{tmp}/model_kernels.h", HERE)
         files = sorted((HERE / "photos").glob("*.jpg"))
         checksums, pixels = [], [square(p) for p in files]
         for k, photo in enumerate(pixels):

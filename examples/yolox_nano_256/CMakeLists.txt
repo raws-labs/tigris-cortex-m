@@ -27,6 +27,7 @@ set_source_files_properties(${RUNTIME} PROPERTIES COMPILE_OPTIONS "-ffp-contract
 add_executable(yolox_nano_256 main.c data.S ${RUNTIME})
 target_include_directories(yolox_nano_256 PRIVATE ${CMAKE_CURRENT_LIST_DIR} ${tigris_runtime_SOURCE_DIR}/include)
 target_compile_definitions(yolox_nano_256 PRIVATE TIGRIS_HAS_CMSIS_NN
+    TIGRIS_OP_CONFIG="${CMAKE_CURRENT_LIST_DIR}/model_kernels.h"
     TIGRIS_RELEASE="${TIGRIS_RELEASE}")
 set_source_files_properties(data.S PROPERTIES OBJECT_DEPENDS
     "${CMAKE_CURRENT_LIST_DIR}/yolox_nano_256.tgrs;${CMAKE_CURRENT_LIST_DIR}/photos.rgb")
