@@ -25,6 +25,6 @@ jobs:
           schema=$(python -c 'import tigris; print(tigris.SCHEMA_VERSION)')
           version=$(python -c 'import tigris; print(tigris.__version__)')
           echo "tigris-ml $version emits plan schema $schema"
-          printf '#include "tigris.h"\n_Static_assert(TIGRIS_SCHEMA_VERSION_MIN <= SCHEMA && SCHEMA <= TIGRIS_SCHEMA_VERSION, "the pinned runtime refuses plans of this schema");\n' \
-            | cc -std=c11 -fsyntax-only -DSCHEMA="$schema" \
+          printf '#include "tigris.h"\n#if SCHEMA < TIGRIS_SCHEMA_VERSION_MIN || SCHEMA > TIGRIS_SCHEMA_VERSION\n#error "the pinned runtime refuses plans of this schema"\n#endif\n' \
+            | cc -std=c99 -fsyntax-only -DSCHEMA="$schema" \
                 -I build-host/_deps/tigris_runtime-src/include -x c -

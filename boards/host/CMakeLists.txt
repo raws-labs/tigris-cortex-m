@@ -8,6 +8,7 @@
 #   cmake -S boards/host -B build-host && cmake --build build-host
 cmake_minimum_required(VERSION 3.20)
 project(tigris_cm_host_check C)
+set(CMAKE_C_STANDARD 99)
 
 set(_root ${CMAKE_CURRENT_LIST_DIR}/../..)
 
